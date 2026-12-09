@@ -207,3 +207,19 @@ class MimicUserAgent:
         opera_ver = opera_data["version"]
         chrome_ver = opera_data["engine"]
         return f"Mozilla/5.0 ({os_ver}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{chrome_ver} Safari/537.36 OPR/{opera_ver}"
+
+    def gen(
+        self,
+        browser: Literal["firefox", "chrome", "opera", "safari"] = "chrome",
+        system: Literal["windows", "linux", "macos"] = "windows",
+        min_version: int = None,
+    ) -> str:
+        """
+        """
+        if browser == "safari":
+            return self.safari(min_version=min_version)
+        else:
+            return self.__getattribute__(browser)(
+                system=system,
+                min_version=min_version
+            )

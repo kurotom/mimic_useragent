@@ -53,6 +53,24 @@ class TestMimicUserAgent(unittest.TestCase):
         self.assertTrue(r)
         self.assertEqual(r[0], "27.1")
 
+    def test_gen(self):
+        ua = self.mimicuseragent.gen(browser="firefox",system="linux",min_version=100)
+        self.assertTrue(ua)
+        self.assertTrue("Firefox" in ua)
+
+        ua = self.mimicuseragent.gen(browser="safari",system="linux",min_version=27)
+        self.assertTrue(ua)
+        self.assertTrue("Version" in ua)
+
+        ua = self.mimicuseragent.gen(browser="chrome",system="macos",min_version=100)
+        self.assertTrue(ua)
+        self.assertTrue("Chrome" in ua)
+
+        ua = self.mimicuseragent.gen(browser="opera",system="windows",min_version=100)
+        self.assertTrue(ua)
+        self.assertTrue("OPR" in ua)
+
+
     def test_min_version_invalid(self):
         browsers = [
                     "firefox",
