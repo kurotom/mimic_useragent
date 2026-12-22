@@ -89,6 +89,17 @@ class TestMimicUserAgent(unittest.TestCase):
         ]
         self.assertFalse(all(results))
 
+    def test_rotate(self):
+        ua = self.mimicuseragent.rotate()
+        self.assertTrue(ua)
+        bools = [
+            x in ua
+            for x in ["Firefox/", "OPR/", "Chrome/", "Version/"]
+        ]
+        self.assertTrue(any(bools))
+        # self.assertTrue(False)
+
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,11 +1,14 @@
 [tool.poetry]
 name = "mimic_useragent"
-version = "0.1.5"
+version = "0.1.6"
 description = "User-agent generator."
 authors = ["kurotom <55354389+kurotom@users.noreply.github.com>"]
 license = "LGPL-3.0-or-later"
 readme = "README.md"
 packages = [{include = "mimic_useragent"}]
+include = [
+  {path = "mimic_useragent/data.json", format = ["sdist", "wheel"]}
+]
 repository = "https://github.com/kurotom/mimic_useragent"
 classifiers = [
 "Topic :: Internet :: WWW/HTTP",

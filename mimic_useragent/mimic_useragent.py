@@ -38,6 +38,9 @@ MINIMUM_BROWSERS_VERSION = {
 
 class MimicUserAgent:
 
+    PLATFORMS = ["windows", "linux", "macos"]
+    BROWSERS = ["firefox", "chrome", "opera", "safari"]
+
     OS_PLATFORM = {
         "windows": (
             "Windows NT 6.1",  # Windows 7
@@ -223,3 +226,15 @@ class MimicUserAgent:
                 system=system,
                 min_version=min_version
             )
+
+    def rotate(self) -> str:
+        """
+        """
+        browser = self.rng.choice(MimicUserAgent.BROWSERS)
+        min_version = MINIMUM_BROWSERS_VERSION[browser]
+        platform = self.rng.choice(MimicUserAgent.PLATFORMS)
+        return self.gen(
+                        browser=browser,
+                        system=platform,
+                        min_version=min_version,
+                    )
