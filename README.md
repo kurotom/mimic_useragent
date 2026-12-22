@@ -1,5 +1,8 @@
 # mimic_useragent
 
+[![PyPI version](https://img.shields.io/pypi/v/mimic_useragent)](https://pypi.org/project/mimic_useragent/)
+[![Python](https://img.shields.io/pypi/pyversions/mimic_useragent)](https://pypi.org/project/mimic_useragent/)
+
 Generates random or static user agents, allows filtering the minimum browser version.
 
 * Firefox
